@@ -1,0 +1,85 @@
+﻿parcela;tratamiento;dia;valor
+P01;Testigo;0;4
+P01;Testigo;4;7
+P01;Testigo;9;14
+P01;Testigo;14;21
+P01;Testigo;20;32
+P01;Testigo;26;44
+P01;Testigo;32;57
+P02;Testigo;0;5
+P02;Testigo;4;8
+P02;Testigo;9;15
+P02;Testigo;14;22
+P02;Testigo;20;33
+P02;Testigo;26;45
+P02;Testigo;32;58
+P03;Testigo;0;6
+P03;Testigo;4;9
+P03;Testigo;9;16
+P03;Testigo;14;23
+P03;Testigo;20;34
+P03;Testigo;26;46
+P03;Testigo;32;59
+P04;Testigo;0;7
+P04;Testigo;4;10
+P04;Testigo;9;17
+P04;Testigo;14;24
+P04;Testigo;20;35
+P04;Testigo;26;47
+P04;Testigo;32;60
+P05;Tratamiento A;0;4
+P05;Tratamiento A;4;6
+P05;Tratamiento A;9;10
+P05;Tratamiento A;14;15
+P05;Tratamiento A;20;22
+P05;Tratamiento A;26;30
+P05;Tratamiento A;32;39
+P06;Tratamiento A;0;5
+P06;Tratamiento A;4;7
+P06;Tratamiento A;9;11
+P06;Tratamiento A;14;16
+P06;Tratamiento A;20;23
+P06;Tratamiento A;26;31
+P06;Tratamiento A;32;40
+P07;Tratamiento A;0;6
+P07;Tratamiento A;4;8
+P07;Tratamiento A;9;12
+P07;Tratamiento A;14;17
+P07;Tratamiento A;20;24
+P07;Tratamiento A;26;32
+P07;Tratamiento A;32;41
+P08;Tratamiento A;0;7
+P08;Tratamiento A;4;9
+P08;Tratamiento A;9;13
+P08;Tratamiento A;14;18
+P08;Tratamiento A;20;25
+P08;Tratamiento A;26;33
+P08;Tratamiento A;32;42
+P09;Tratamiento B;0;4
+P09;Tratamiento B;4;6
+P09;Tratamiento B;9;9
+P09;Tratamiento B;14;12
+P09;Tratamiento B;20;18
+P09;Tratamiento B;26;23
+P09;Tratamiento B;32;30
+P10;Tratamiento B;0;5
+P10;Tratamiento B;4;7
+P10;Tratamiento B;9;10
+P10;Tratamiento B;14;13
+P10;Tratamiento B;20;19
+P10;Tratamiento B;26;24
+P10;Tratamiento B;32;31
+P11;Tratamiento B;0;6
+P11;Tratamiento B;4;8
+P11;Tratamiento B;9;11
+P11;Tratamiento B;14;14
+P11;Tratamiento B;20;20
+P11;Tratamiento B;26;25
+P11;Tratamiento B;32;32
+P12;Tratamiento B;0;7
+P12;Tratamiento B;4;9
+P12;Tratamiento B;9;12
+P12;Tratamiento B;14;15
+P12;Tratamiento B;20;21
+P12;Tratamiento B;26;26
+P12;Tratamiento B;32;33

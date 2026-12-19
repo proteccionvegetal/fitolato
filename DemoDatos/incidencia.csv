@@ -1,0 +1,85 @@
+﻿parcela;tratamiento;dia;afectadas;evaluadas
+P01;Testigo;0;2;30
+P01;Testigo;4;3;30
+P01;Testigo;9;5;30
+P01;Testigo;14;8;30
+P01;Testigo;20;12;30
+P01;Testigo;26;17;30
+P01;Testigo;32;22;30
+P02;Testigo;0;2;30
+P02;Testigo;4;3;30
+P02;Testigo;9;6;30
+P02;Testigo;14;9;30
+P02;Testigo;20;13;30
+P02;Testigo;26;18;30
+P02;Testigo;32;23;30
+P03;Testigo;0;2;30
+P03;Testigo;4;4;30
+P03;Testigo;9;6;30
+P03;Testigo;14;9;30
+P03;Testigo;20;13;30
+P03;Testigo;26;18;30
+P03;Testigo;32;23;30
+P04;Testigo;0;3;30
+P04;Testigo;4;4;30
+P04;Testigo;9;7;30
+P04;Testigo;14;9;30
+P04;Testigo;20;14;30
+P04;Testigo;26;18;30
+P04;Testigo;32;23;30
+P05;Tratamiento A;0;2;30
+P05;Tratamiento A;4;2;30
+P05;Tratamiento A;9;4;30
+P05;Tratamiento A;14;6;30
+P05;Tratamiento A;20;9;30
+P05;Tratamiento A;26;12;30
+P05;Tratamiento A;32;15;30
+P06;Tratamiento A;0;2;30
+P06;Tratamiento A;4;3;30
+P06;Tratamiento A;9;4;30
+P06;Tratamiento A;14;6;30
+P06;Tratamiento A;20;9;30
+P06;Tratamiento A;26;12;30
+P06;Tratamiento A;32;16;30
+P07;Tratamiento A;0;2;30
+P07;Tratamiento A;4;3;30
+P07;Tratamiento A;9;5;30
+P07;Tratamiento A;14;7;30
+P07;Tratamiento A;20;9;30
+P07;Tratamiento A;26;12;30
+P07;Tratamiento A;32;16;30
+P08;Tratamiento A;0;3;30
+P08;Tratamiento A;4;4;30
+P08;Tratamiento A;9;5;30
+P08;Tratamiento A;14;7;30
+P08;Tratamiento A;20;10;30
+P08;Tratamiento A;26;13;30
+P08;Tratamiento A;32;16;30
+P09;Tratamiento B;0;2;30
+P09;Tratamiento B;4;2;30
+P09;Tratamiento B;9;4;30
+P09;Tratamiento B;14;5;30
+P09;Tratamiento B;20;7;30
+P09;Tratamiento B;26;9;30
+P09;Tratamiento B;32;12;30
+P10;Tratamiento B;0;2;30
+P10;Tratamiento B;4;3;30
+P10;Tratamiento B;9;4;30
+P10;Tratamiento B;14;5;30
+P10;Tratamiento B;20;7;30
+P10;Tratamiento B;26;9;30
+P10;Tratamiento B;32;12;30
+P11;Tratamiento B;0;2;30
+P11;Tratamiento B;4;3;30
+P11;Tratamiento B;9;4;30
+P11;Tratamiento B;14;5;30
+P11;Tratamiento B;20;8;30
+P11;Tratamiento B;26;10;30
+P11;Tratamiento B;32;12;30
+P12;Tratamiento B;0;3;30
+P12;Tratamiento B;4;4;30
+P12;Tratamiento B;9;5;30
+P12;Tratamiento B;14;6;30
+P12;Tratamiento B;20;8;30
+P12;Tratamiento B;26;10;30
+P12;Tratamiento B;32;13;30

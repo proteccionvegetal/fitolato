@@ -1,0 +1,31 @@
+﻿parcela;tratamiento;dia;valor
+T1;Testigo;0;2
+T1;Testigo;5;6
+T1;Testigo;12;15
+T1;Testigo;20;28
+T1;Testigo;28;45
+T2;Testigo;0;3
+T2;Testigo;5;8
+T2;Testigo;12;17
+T2;Testigo;20;32
+T2;Testigo;28;50
+T3;Testigo;0;2
+T3;Testigo;5;7
+T3;Testigo;12;16
+T3;Testigo;20;30
+T3;Testigo;28;47
+A1;Tratamiento A;0;2
+A1;Tratamiento A;5;4
+A1;Tratamiento A;12;8
+A1;Tratamiento A;20;14
+A1;Tratamiento A;28;21
+A2;Tratamiento A;0;3
+A2;Tratamiento A;5;5
+A2;Tratamiento A;12;9
+A2;Tratamiento A;20;16
+A2;Tratamiento A;28;24
+A3;Tratamiento A;0;2
+A3;Tratamiento A;5;4
+A3;Tratamiento A;12;9
+A3;Tratamiento A;20;15
+A3;Tratamiento A;28;23

@@ -1,0 +1,77 @@
+using System;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Windows.Forms;
+namespace FitoLab {
+ internal static class QualityCheck {
+  [DllImport("user32.dll")]static extern IntPtr GetThreadDpiAwarenessContext();
+  [DllImport("user32.dll")]static extern bool AreDpiAwarenessContextsEqual(IntPtr a,IntPtr b);
+  [STAThread] internal static int Main(string[] args){
+   try{
+    if(args[0]!="--qa-panel"){
+     var m=typeof(MainWindow).GetMethod("Main",BindingFlags.Static|BindingFlags.NonPublic);
+     return (int)m.Invoke(null,new object[]{args});
+    }
+    Motion.UseNativeDpi();Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+    Console.WriteLine("PerMonitorV2="+AreDpiAwarenessContextsEqual(GetThreadDpiAwarenessContext(),new IntPtr(-4)));
+    using(var f=new MainWindow(true)){
+     f.Size=new Size(1200,830);f.ShowInTaskbar=false;f.Opacity=0;f.PrepareMaximized();f.Show();Application.DoEvents();
+     if(f.WindowState!=FormWindowState.Maximized)throw new Exception("Fitolato no arranca maximizado");
+     f.WindowState=FormWindowState.Normal;f.Size=new Size(1200,830);Application.DoEvents();
+     var dash=f.Controls.OfType<DashShell>().Single();
+     if(ControlsOf(f).OfType<FitoWordmark>().Count()!=1 || ControlsOf(dash).OfType<FitoMark>().Any())throw new Exception("El logo principal no es único.");
+     var overview=dash.Pages.OfType<OverviewPanel>().Single();
+     if(!overview.HasData)throw new Exception("Demo sin observaciones para Resumen");
+     dash.ShowPage(overview);Pump(120);Shot(f,Path.Combine(args[1],"Resumen-entrada.png"));
+     Pump(1000);Shot(f,Path.Combine(args[1],"Resumen-completo.png"));
+     var vistaPopup=ControlsOf(f).Single(x=>x.AccessibleName=="Opciones de vista").ContextMenuStrip;
+     var choice=(ToolStripMenuItem)vistaPopup.Items[0];choice.Checked=false;
+     if(Motion.Enabled)throw new Exception("La opción no desactiva animaciones");
+     choice.Checked=true;
+     var dataTab=dash.Pages.Single(x=>x.Text=="Tablas");
+     dash.ShowPage(dataTab);Pump(220);
+     var dataGrid=ControlsOf(dataTab).OfType<GridSkin>().Single();
+     var thumb=dataGrid.Controls.OfType<NeoScroll>().Single(x=>x.AccessibleName=="Desplazamiento vertical");
+     if(!thumb.Visible)throw new Exception("La barra de la tabla no está visible");
+     thumb.Jump(12);Pump(180);
+     if(dataGrid.Table.FirstDisplayedScrollingRowIndex!=12)throw new Exception("La tabla no sigue el pulgar");
+     Shot(f,Path.Combine(args[1],"Ventana-tabla.png"));
+     dash.ShowPage(dash.Pages.Single(x=>x.Text=="Curvas"));
+     if(dash.Controls.OfType<DataTicker>().Single().Width<dash.Width-20)throw new Exception("Marquesina recortada");
+     var page=dash.Pages.Single(x=>x.Text=="Curvas");
+     var plot=page.Controls.OfType<TableLayoutPanel>().Single().Controls.OfType<Plot>().Single();
+     if(plot.Series.Count==0||plot.Bars.Count==0)throw new Exception("Faltan datos de muestra");
+     if(f.FormBorderStyle!=FormBorderStyle.None)throw new Exception("Apareció una barra de sistema duplicada.");
+     if(ControlsOf(f).OfType<TitleAction>().Count()!=3)throw new Exception("Esperaba un solo conjunto de controles de ventana.");
+     f.Size=new Size(940,590);Pump(120);
+     var menu=ControlsOf(f).Single(x=>x.AccessibleName=="Menú fijo de Fitolato");
+     var viewport=(ContentScroll)ControlsOf(f).Single(x=>x.AccessibleName=="Contenido de Fitolato");
+     var before=menu.PointToScreen(Point.Empty);
+     if(!viewport.HasScroll)throw new Exception("No se puede desplazar el contenido a altura compacta.");
+     viewport.ScrollTo(65);Pump(120);
+     if(viewport.Offset<=0||before!=menu.PointToScreen(Point.Empty))throw new Exception("El menú se movió con el contenido.");
+     f.Size=new Size(1200,830);Pump(230);
+     Shot(f,Path.Combine(args[1],"Ventana-inicio.png"));
+     Pump(950);
+     Shot(f,Path.Combine(args[1],"Ventana-final.png"));
+     Console.WriteLine("Curvas, barras y marquesina verificadas en la ventana.");
+    }
+    return 0;
+   }catch(Exception ex){Console.Error.WriteLine(ex);return 1;}
+  }
+  static System.Collections.Generic.IEnumerable<Control> ControlsOf(Control c){foreach(Control x in c.Controls){yield return x;foreach(var child in ControlsOf(x))yield return child;}}
+  static void Pump(int ms){var until=DateTime.UtcNow.AddMilliseconds(ms);while(DateTime.UtcNow<until){Application.DoEvents();Thread.Sleep(15);}}
+  static void Shot(Form f,string path){using(var b=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(b,new Rectangle(0,0,f.Width,f.Height));b.Save(path,System.Drawing.Imaging.ImageFormat.Png);}}
+ }
+}
+
+
+
+
+
+
+
